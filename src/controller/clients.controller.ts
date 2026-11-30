@@ -9,10 +9,11 @@ export async function registerClientsController(req: Request, res:Response) {
     console.log(id)
     const token = jwt.sign({id: id}, process.env.JWT_SECRET)
     res.cookie("token", token, {
-        httpOnly: true
+      httpOnly: true
     })
     res.status(201).json("API_key created") 
-  } catch (err) {
+  } 
+  catch (err) {
     console.error(err)
     res.status(403).json({msg: "Database error"})
   }
