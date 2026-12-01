@@ -1,10 +1,8 @@
-import generateUniqueId from "generate-unique-id";
 import db from "../config/db.js";
 //databas
 
 
 type Games = {
-    id: string,
     slug: string,
     title: string,
     max_score: number
@@ -16,7 +14,8 @@ export async function getAllgames() {
 
     try {
         const games = await db.query("SELECT * FROM games")
-        return games
+        // console.log(games.rows)
+        return games.rows
     }
     catch (error) {
         console.log(error)
@@ -28,11 +27,14 @@ export async function getAllgames() {
 
 export async function addGames(data: Games) {
     if (!process.env.JWT_SECRET) return
-    const id = generateUniqueId()
 
     try {
-        await db.query("INSERT INTO games (id, slug, title, max_score) VALUES ($1, $2, $3, $4)", [id, data.slug, data.title, data.max_score])
-        return id
+        // console.log(data.slug)
+        // console.log(data.title)
+        // console.log(data.max_score)
+        const newGame = await db.query("INSERT INTO games (slug, title, max_score) VALUES ($1, $2, $3)", [data.slug, data.title, data.max_score])
+        console.log(newGame)
+        return newGame
     }
     catch (error) {
         console.log(error)

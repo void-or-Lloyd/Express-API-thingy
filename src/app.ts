@@ -5,6 +5,7 @@ import morgan from "morgan"
 import db from "./config/db.js"
 import clientRouter from "./routes/clients.routes.js"
 import gameRouter from "./routes/games.routes.js"
+import { limit } from "./config/limiter.js"
 
 import cookieParser from "cookie-parser"
 
@@ -14,6 +15,7 @@ app.use(express.json({limit: "20kb"}))
 app.use(devLogger)
 app.use(cookieParser())
 app.use(morgan("combined", {stream: writeLogger}))
+app.use(limit)
 
 app.use("/v1", indexRouter)
 app.use("/v1/client", clientRouter)
