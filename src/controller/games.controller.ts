@@ -9,9 +9,6 @@ export async function allGamesController(req:Request, res:Response) {
     try {
         const games = await getAllgames()
         res.status(200).json(games)
-
-
-
     }
     catch (error) {
         console.log(error)
