@@ -3,38 +3,48 @@ POST http://127.0.0.1:4000/v1/client/register HTTP/1.1
 content-type: application/json
 
 {
-    "username": "Sorren"
+    "username": "Tom"
 }
+
 
 
 ### Request test route
 GET http://127.0.0.1:4000/v1/client/test HTTP/1.1
 content-type: application/json
-Cookie: "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InFqMHJubTBnZzExYTQxNnM4dGFrIiwiaWF0IjoxNzk1NDMwNjMwfQ.CkAlJGvH-Umg2SGLsGLfbP3Tdb47e2c7Q-SOpb2RbnM; Path=/; HttpOnly"
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTY4MDQ3LCJpYXQiOjE3OTY3MjY5ODN9.aJLxCuQv8HICAKcVnMgz9BRk1c7_ueezCKhhBDxokI4
+
 
 
 ### Request games
 GET http://127.0.0.1:4000/v1/games HTTP/1.1
 content-type: application/json
-Cookie: "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InFqMHJubTBnZzExYTQxNnM4dGFrIiwiaWF0IjoxNzk1NDMwNjMwfQ.CkAlJGvH-Umg2SGLsGLfbP3Tdb47e2c7Q-SOpb2RbnM; Path=/; HttpOnly"
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTY4MDQ3LCJpYXQiOjE3OTY3MjY5ODN9.aJLxCuQv8HICAKcVnMgz9BRk1c7_ueezCKhhBDxokI4
+
+
+
+### Get game by slug
+GET http://127.0.0.1:4000/v1/games/snowrunner HTTP/1.1
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTY4MDQ3LCJpYXQiOjE3OTY3MjY5ODN9.aJLxCuQv8HICAKcVnMgz9BRk1c7_ueezCKhhBDxokI4
+
 
 
 ### Add game
 POST http://127.0.0.1:4000/v1/games/add HTTP/1.1
 content-type: application/json
-Cookie: "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InFqMHJubTBnZzExYTQxNnM4dGFrIiwiaWF0IjoxNzk1NDMwNjMwfQ.CkAlJGvH-Umg2SGLsGLfbP3Tdb47e2c7Q-SOpb2RbnM; Path=/; HttpOnly"
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTY4MDQ3LCJpYXQiOjE3OTY3MjY5ODN9.aJLxCuQv8HICAKcVnMgz9BRk1c7_ueezCKhhBDxokI4
 
 {
-    "slug": "testslug",
-    "title": "testing",
-    "max_score": 0
+    "slug": "snowrunner",
+    "title": "Snowrunner",
+    "max_score": 100
 }
+
 
 
 ### Add player
 POST http://127.0.0.1:4000/v1/player/add HTTP/1.1
 content-type: application/json
-Cookie: "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InFqMHJubTBnZzExYTQxNnM4dGFrIiwiaWF0IjoxNzk1NDMwNjMwfQ.CkAlJGvH-Umg2SGLsGLfbP3Tdb47e2c7Q-SOpb2RbnM; Path=/; HttpOnly"
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTY4MDQ3LCJpYXQiOjE3OTY3MjY5ODN9.aJLxCuQv8HICAKcVnMgz9BRk1c7_ueezCKhhBDxokI4
 
 {
     "game_id": 1,
@@ -42,14 +52,16 @@ Cookie: "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InFqMHJubTBnZzExYTQx
 }
 
 
+
 ### Get specific player
 GET http://127.0.0.1:4000/v1/player/1 HTTP/1.1
-Cookie: "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InFqMHJubTBnZzExYTQxNnM4dGFrIiwiaWF0IjoxNzk1NDMwNjMwfQ.CkAlJGvH-Umg2SGLsGLfbP3Tdb47e2c7Q-SOpb2RbnM; Path=/; HttpOnly"
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTY4MDQ3LCJpYXQiOjE3OTY3MjY5ODN9.aJLxCuQv8HICAKcVnMgz9BRk1c7_ueezCKhhBDxokI4
+
 
 
 ### Get all players
 GET http://127.0.0.1:4000/v1/player HTTP/1.1
-Cookie: "token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6InFqMHJubTBnZzExYTQxNnM4dGFrIiwiaWF0IjoxNzk1NDMwNjMwfQ.CkAlJGvH-Umg2SGLsGLfbP3Tdb47e2c7Q-SOpb2RbnM; Path=/; HttpOnly"
+Cookie: token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTY4MDQ3LCJpYXQiOjE3OTY3MjY5ODN9.aJLxCuQv8HICAKcVnMgz9BRk1c7_ueezCKhhBDxokI4
 
 
 

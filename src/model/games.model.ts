@@ -3,6 +3,7 @@ import db from "../config/db.js";
 
 
 type Games = {
+    client_id: number, 
     slug: string,
     title: string,
     max_score: number
@@ -19,26 +20,44 @@ export async function getAllgames() {
     }
     catch (error) {
         console.log(error)
-        return error
+        throw error
     }
 
 }
 
 
-export async function addGames(data: Games) {
+
+export async function addGames(data: Games, client_id: string) {
     if (!process.env.JWT_SECRET) return
 
     try {
-        // console.log(data.slug)
-        // console.log(data.title)
-        // console.log(data.max_score)
-        const newGame = await db.query("INSERT INTO games (slug, title, max_score) VALUES ($1, $2, $3)", [data.slug, data.title, data.max_score])
-        console.log(newGame)
-        return newGame
+        const newGame = await db.query("INSERT INTO games (client_id, slug, title, max_score) VALUES ($1, $2, $3, $4)", [client_id, data.slug, data.title, data.max_score])
+        // console.log(newGame)
+        return newGame ?? null
     }
     catch (error) {
         console.log(error)
-        return error
+        throw error
+    }
+}
+
+
+
+export async function getGameBySlug(data: any) {
+    if (!process.env.JWT_SECRET) return
+
+    try {
+        const gameBySlug = await db.query("SELECT * FROM games WHERE slug = $1", [data])
+        
+        if (!gameBySlug.rowCount) return "Error"
+        
+
+
+        return gameBySlug ?? null
+    }
+    catch (error) {
+        console.log(error)
+        throw error
     }
 }
 
